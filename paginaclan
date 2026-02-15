@@ -1,0 +1,119 @@
+import tkinter as tk
+
+# Crear ventana
+ventana = tk.Tk()
+ventana.title("FTA")
+ventana.geometry("600x400")
+
+# Colores
+fondo_rojo_oscuro = "#5a0000"
+color_naranja = "#ff8c00"
+
+ventana.configure(bg=fondo_rojo_oscuro)
+
+# ---------- FUNCIONES ----------
+def pantalla_completa(event=None):
+    ventana.attributes("-fullscreen", True)
+
+def ventana_normal(event=None):
+    ventana.attributes("-fullscreen", False)
+    ventana.geometry("600x400")
+
+def admins():
+    print("Botón Admins presionado")
+
+def miembros():
+    print("Botón Miembros presionado")
+
+# ---------- CANVAS ----------
+canvas = tk.Canvas(ventana, bg=fondo_rojo_oscuro, highlightthickness=0)
+canvas.pack(fill="both", expand=True)
+
+# ---------- BOTONES ----------
+frame_botones = tk.Frame(ventana, bg=fondo_rojo_oscuro)
+
+btn_admins = tk.Button(
+    frame_botones,
+    text="Admins",
+    font=("Arial", 14, "bold"),
+    bg=color_naranja,
+    fg="black",
+    width=12,
+    command=admins
+)
+
+btn_miembros = tk.Button(
+    frame_botones,
+    text="Miembros",
+    font=("Arial", 14, "bold"),
+    bg=color_naranja,
+    fg="black",
+    width=12,
+    command=miembros
+)
+
+btn_admins.grid(row=0, column=0, padx=15)
+btn_miembros.grid(row=0, column=1, padx=15)
+
+# ---------- DIBUJAR TEXTO ----------
+def dibujar(event=None):
+    canvas.delete("all")
+
+    ancho = canvas.winfo_width()
+    alto = canvas.winfo_height()
+
+    x = ancho // 2
+    y = alto // 2
+
+    # Bienvenido a
+    for dx in [-2, -1, 1, 2]:
+        for dy in [-2, -1, 1, 2]:
+            canvas.create_text(
+                x, y - 80,
+                text="Bienvenido a",
+                font=("Arial", 24, "bold"),
+                fill="black"
+            )
+
+    canvas.create_text(
+        x, y - 80,
+        text="Bienvenido a",
+        font=("Arial", 24, "bold"),
+        fill=color_naranja
+    )
+
+    # FTA
+    for dx in [-3, -2, 2, 3]:
+        for dy in [-3, -2, 2, 3]:
+            canvas.create_text(
+                x, y - 20,
+                text="FTA",
+                font=("Arial", 42, "bold"),
+                fill="black"
+            )
+
+    canvas.create_text(
+        x, y - 20,
+        text="FTA",
+        font=("Arial", 42, "bold"),
+        fill=color_naranja
+    )
+
+    # Corazones
+    canvas.create_text(x - 110, y - 20, text="❤",
+                       font=("Arial", 36, "bold"), fill=color_naranja)
+    canvas.create_text(x + 110, y - 20, text="❤",
+                       font=("Arial", 36, "bold"), fill=color_naranja)
+
+    # Posicionar botones debajo
+    frame_botones.place(x=x, y=y+60, anchor="center")
+
+# Redibujar al cambiar tamaño
+canvas.bind("<Configure>", dibujar)
+
+# Controles teclado
+ventana.bind("<F11>", pantalla_completa)
+ventana.bind("<Escape>", ventana_normal)
+
+# Ejecutar
+ventana.mainloop()
